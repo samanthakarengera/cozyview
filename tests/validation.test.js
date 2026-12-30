@@ -95,9 +95,9 @@ test("last watered date allows the day before today and today, but not tomorrow"
 
 test("non-object plant input yields an error for every required field", () => {
   assert.deepEqual(validatePlant(null, TODAY), {
-    name: "Enter a plant name.",
-    species: "Choose a supported species.",
-    light: "Choose a supported light level.",
-    lastWatered: "Enter a last watered date.",
+    name: "Enter a plant name. ",
+    species: "Choose a supported species. ",
+    light: "Choose a supported light level. ",
+    lastWatered: "Enter a last watered date. ",
   });
 });

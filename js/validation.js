@@ -7,7 +7,7 @@ export function validatePlant(input, today) {
     input && typeof input === "object" && !Array.isArray(input) ? input : {};
 
   if (typeof plant.name !== "string" || plant.name.trim().length === 0) {
-    errors.name = "Enter a plant name.";
+    errors.name = "Enter a plant name. ";
   } else if (plant.name.length > 30) {
     errors.name = "Name must be 30 characters or fewer.";
   }
