@@ -1,4 +1,5 @@
-import { getPlantStatus, getWateringInterval } from "./rules.js";
+import { MAX_PLANTS, getPlantStatus, getWateringInterval } from "./rules.js";
+import { createPlantArt } from "./plantArt.js";
 
 const plantGrid = document.querySelector(".plant-grid");
 const plantCount = document.querySelector(".plant-count");
@@ -28,8 +29,7 @@ export function renderPlants(plants, today, deleteConfirmationIndex, handlers) {
 }
 
 export function updatePlantCount(count) {
-  plantCount.textContent = `${count} / 8 plants`;
-  plantCount.setAttribute("aria-label", `${count} of 8 plants`);
+  plantCount.textContent = `${count} / ${MAX_PLANTS} plants`;
 }
 
 export function setStatusMessage(message) {
@@ -57,16 +57,7 @@ function createPlantCard(plant, index, today, deleteConfirmationIndex, handlers)
   const art = document.createElement("div");
   art.className = "plant-art";
   art.setAttribute("aria-hidden", "true");
-  for (const className of [
-    "plant-pot",
-    "plant-leaf plant-leaf--left",
-    "plant-leaf plant-leaf--right",
-    "plant-stem",
-  ]) {
-    const detail = document.createElement("span");
-    detail.className = className;
-    art.append(detail);
-  }
+  art.append(createPlantArt(plant.species, status));
 
   const details = document.createElement("div");
   details.className = "plant-details";

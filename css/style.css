@@ -147,55 +147,104 @@ input {
   height: 176px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
+  --plant-art-background: #dde7d7;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 55%),
-    #dde7d7;
+    var(--plant-art-background);
 }
 
-.plant-pot {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  width: 76px;
-  height: 58px;
-  border-radius: 8px 8px 22px 22px;
-  background: var(--peach);
-  transform: translateX(-50%);
-  box-shadow: inset -10px 0 rgba(167, 92, 70, 0.12);
+.plant-art__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --plant-leaf-color: #719271;
+  --plant-leaf-accent: #85a57d;
+  --plant-stem-color: #526d54;
+  --plant-rib-color: #b6d093;
 }
 
-.plant-stem {
-  position: absolute;
-  left: 50%;
-  bottom: 72px;
-  width: 6px;
-  height: 72px;
-  border-radius: 99px;
-  background: var(--sage-dark);
-  transform: translateX(-50%);
+.plant-art__svg[data-status="thirsty"] {
+  --plant-leaf-color: #929453;
+  --plant-leaf-accent: #a6a063;
+  --plant-stem-color: #727848;
+  --plant-rib-color: #c5b86b;
 }
 
-.plant-leaf {
-  position: absolute;
-  z-index: 1;
-  width: 64px;
-  height: 82px;
-  border-radius: 90% 10% 90% 10%;
-  background: #719271;
-  box-shadow: inset 8px -8px rgba(63, 104, 67, 0.18);
-  transform-origin: bottom center;
+.plant-art__svg[data-status="wilting"] {
+  --plant-leaf-color: #a98248;
+  --plant-leaf-accent: #bb9956;
+  --plant-stem-color: #826440;
+  --plant-rib-color: #c99f58;
 }
 
-.plant-leaf--left {
-  left: calc(50% - 67px);
-  bottom: 82px;
-  transform: rotate(-28deg);
+.plant-art__leaf,
+.plant-art__body {
+  fill: var(--plant-leaf-color);
 }
 
-.plant-leaf--right {
-  left: calc(50% + 4px);
-  bottom: 84px;
-  transform: rotate(58deg) scaleX(-1);
+.plant-art__leaf--accent {
+  fill: var(--plant-leaf-accent);
+}
+
+.plant-art__leaflet {
+  fill: none;
+  stroke: var(--plant-leaf-color);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.plant-art__leaflet--accent {
+  stroke: var(--plant-leaf-accent);
+}
+
+.plant-art__stem,
+.plant-art__cactus-arm,
+.plant-art__rib {
+  fill: none;
+  stroke: var(--plant-stem-color);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plant-art__stem {
+  stroke-width: 4;
+}
+
+.plant-art__cactus-arm {
+  stroke-width: 13;
+}
+
+.plant-art__rib {
+  stroke: var(--plant-rib-color);
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.plant-art__cutout {
+  fill: var(--plant-art-background);
+}
+
+.plant-art__pot {
+  fill: var(--peach);
+}
+
+.plant-art__pot-rim {
+  fill: #bd6a52;
+}
+
+.plant-art__canopy--sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: plant-sway 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes plant-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
 }
 
 .plant-details {
@@ -398,4 +447,11 @@ select:focus-visible {
   .button {
     transition: none;
   }
+
+  .plant-art__canopy--sway {
+    animation: none;
+  }
+}
+ [hidden] {
+  display: none !important;
 }
