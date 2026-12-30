@@ -1,78 +1,72 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { getPlantStatus, getWateringInterval } from "../js/rules.js";
 import { loadPlants, savePlants } from "../js/storage.js";
 
 const TODAY = "2026-12-30";
-const VALID_PLANT = {
-  name: "Fern",
-  species: "Fern",
-  light: "medium",
-  lastWatered: "2026-12-29",
-};
+const PLANT = { name: "Ivy", species: "Pothos", light: "low", lastWatered: "2026-12-20" };
 
-function createFakeStorage(initialEntries = {}) {
-  const entries = new Map(Object.entries(initialEntries));
-
+function fakeStorage(initialText = null) {
+  let text = initialText;
   return {
-    getItem(key) {
-      return entries.has(key) ? entries.get(key) : null;
-    },
-    setItem(key, value) {
-      entries.set(key, String(value));
+    getItem: () => text,
+    setItem: (key, value) => {
+      text = value;
     },
   };
 }
 
-test("first visit returns valid example plants dated today", () => {
-  const plants = loadPlants(createFakeStorage(), TODAY);
+function assertExamples(plants) {
+  assert.deepEqual(plants.map((plant) => plant.name), ["Monstera", "Fern", "Cactus"]);
+}
 
-  assert.ok(plants.length > 0);
-  for (const plant of plants) {
-    assert.equal(plant.lastWatered, TODAY);
-    assert.deepEqual(
-      Object.keys(plant).filter((key) => key !== "lastWatered"),
-      ["name", "species", "light"],
-    );
-  }
+test("first visit shows one happy, one thirsty and one wilting plant", () => {
+  const statuses = loadPlants(fakeStorage(), TODAY).map((plant) => {
+    const interval = getWateringInterval(plant.species, plant.light, plant.lastWatered);
+    return getPlantStatus(plant.lastWatered, interval, TODAY);
+  });
+
+  assert.deepEqual(statuses, ["happy", "thirsty", "wilting"]);
 });
 
-test("save and load preserve plants and trim names", () => {
-  const storage = createFakeStorage();
-  const plant = { ...VALID_PLANT, name: "  Fern  ", id: "fern-1" };
+test("save and load keep plants and trim names", () => {
+  const storage = fakeStorage();
 
-  savePlants(storage, [plant]);
-
-  assert.equal(plant.name, "  Fern  ");
-  assert.deepEqual(loadPlants(storage, TODAY), [{ ...plant, name: "Fern" }]);
+  assert.equal(savePlants(storage, [{ ...PLANT, name: " Ivy " }]), true);
+  assert.deepEqual(loadPlants(storage, TODAY), [PLANT]);
 });
 
 test("a saved empty list stays empty", () => {
-  const storage = createFakeStorage();
-
-  savePlants(storage, []);
-
-  assert.deepEqual(loadPlants(storage, TODAY), []);
+  assert.deepEqual(loadPlants(fakeStorage("[]"), TODAY), []);
 });
 
-test("malformed or non-list saved data returns examples", () => {
-  for (const serialized of ["{", JSON.stringify({ plant: VALID_PLANT })]) {
-    const storage = createFakeStorage({ "cozy-view-plants": serialized });
+test("broken data shows the examples", () => {
+  const invalidPlant = JSON.stringify([PLANT, { ...PLANT, species: "Orchid" }]);
 
-    assert.ok(loadPlants(storage, TODAY).length > 0);
+  for (const text of ["{not json", "{}", "null", invalidPlant]) {
+    assertExamples(loadPlants(fakeStorage(text), TODAY));
   }
 });
 
-test("a saved list containing an invalid plant returns examples", () => {
-  const storage = createFakeStorage({
-    "cozy-view-plants": JSON.stringify([
-      VALID_PLANT,
-      { ...VALID_PLANT, species: "Orchid" },
-    ]),
-  });
+test("a saved list may hold 8 plants, not 9", () => {
+  const eight = JSON.stringify(Array(8).fill(PLANT));
+  const nine = JSON.stringify(Array(9).fill(PLANT));
 
-  const plants = loadPlants(storage, TODAY);
+  assert.equal(loadPlants(fakeStorage(eight), TODAY).length, 8);
+  assertExamples(loadPlants(fakeStorage(nine), TODAY));
+});
 
-  assert.ok(plants.length > 0);
-  assert.ok(plants.every((plant) => plant.lastWatered === TODAY));
+test("blocked or full storage does not crash", () => {
+  const blocked = {
+    getItem: () => {
+      throw new Error("blocked");
+    },
+    setItem: () => {
+      throw new Error("full");
+    },
+  };
+
+  assertExamples(loadPlants(blocked, TODAY));
+  assert.equal(savePlants(blocked, [PLANT]), false);
 });
