@@ -38,6 +38,12 @@ Examples:
 - Fern, July, bright: 4 x 0.75 x 0.8 = 2.4, so 2 days
 - Cactus, January, low: 14 x 1.5 x 1.25 = 26.25, so 26 days
 
+Halves round up: Pothos, July, medium: 6 x 0.75 x 1.0 = 4.5, so 5 days.
+
+Season boundary (Monstera, medium): watered 2027-02-28 gives 11 days, watered 2027-03-01 gives 7 days.
+
+The interval is recalculated from the last watering date when species or light is edited.
+
 ### 2. Plant status
 due date = last watered + interval.
 - happy: today is before the due date
@@ -47,14 +53,19 @@ due date = last watered + interval.
 Example: Monstera, medium, watered 2026-12-01, due 2026-12-12.
 12-11 happy, 12-12 thirsty, 12-14 thirsty, 12-15 wilting.
 
+A plant watered today is always happy. "Today" is passed to the rules as a value, so tests do not depend on the real date.
+
 ### 3. Windowsill limit
-The windowsill holds at most 8 plants. Adding a ninth shows a message. Editing still works when it is full.
+The windowsill holds at most 8 plants. Adding a ninth shows a message. Editing still works when it is full. After deleting a plant, a new one can be added.
 
 ## Edge cases
 - Name empty or only spaces: rejected
 - Name longer than 30 characters: rejected (30 is allowed)
-- Last watered date empty or in the future: rejected (today is allowed)
+- Last watered date empty, not a real date or in the future: rejected (today and any past date are allowed)
 - Unknown species or light value: rejected
-- Broken data in localStorage: the app does not crash and shows the example plants
-- A user deletes all plants: the list stays empty after reload
+- Nothing saved yet (first visit): show the example plants
+- Broken data in localStorage, including one invalid plant: the app does not crash and shows the example plants
+- A user deletes all plants: the saved empty list stays empty after reload
 - Dates are calendar days, so daylight saving time and leap years do not shift them
+  - Daylight saving: Monstera, medium, watered 2027-03-25, due 2027-04-01
+  - Leap year: Monstera, medium, watered 2028-02-25, due 2028-03-07
