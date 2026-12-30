@@ -220,6 +220,14 @@ input {
   opacity: 0.8;
 }
 
+.plant-art__wrinkle {
+  fill: none;
+  stroke: var(--plant-stem-color);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
 .plant-art__cutout {
   fill: var(--plant-art-background);
 }
@@ -454,4 +462,14 @@ select:focus-visible {
 }
  [hidden] {
   display: none !important;
+}
+
+.plant-card--thirsty .plant-status {
+  color: #6f5200;
+  background: #fbeeb8;
+}
+
+.plant-card--wilting .plant-status {
+  color: #7d3320;
+  background: #f6d5c8;
 }
