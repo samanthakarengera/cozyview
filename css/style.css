@@ -1,0 +1,401 @@
+:root {
+  color-scheme: light;
+  --ink: #26352b;
+  --muted: #68766d;
+  --cream: #f7f2e7;
+  --paper: #fffdf7;
+  --sage: #9fb39e;
+  --sage-dark: #526d54;
+  --peach: #edaa78;
+  --clay: #bd6a52;
+  --line: #dcd8ca;
+  --shadow: 0 14px 34px rgba(70, 82, 67, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(247, 242, 231, 0.82), rgba(247, 242, 231, 0) 260px),
+    var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+input {
+  min-height: 44px;
+}
+
+.site-header {
+  padding: 28px 20px 44px;
+  border-bottom: 1px solid rgba(82, 109, 84, 0.16);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(237, 170, 120, 0.28), transparent 95px),
+    var(--sage);
+}
+
+.header-copy {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--sage-dark);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-header h1,
+.section-heading h2 {
+  margin: 0;
+  line-height: 1;
+}
+
+.site-header h1 {
+  font-size: clamp(2.25rem, 12vw, 4.75rem);
+  font-weight: 500;
+}
+
+.site-header .header-copy > p:last-child {
+  max-width: 36rem;
+  margin: 12px 0 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.windowsill-section,
+.plant-form-section {
+  min-width: 0;
+}
+
+.plant-form-section {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.55rem, 7vw, 2.25rem);
+  font-weight: 500;
+}
+
+.plant-count {
+  flex: none;
+  margin: 0;
+  color: var(--muted);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.875rem;
+}
+
+.status-message,
+.form-message {
+  min-height: 1.5em;
+  margin: 0 0 12px;
+  color: var(--clay);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.875rem;
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.plant-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.plant-art {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 55%),
+    #dde7d7;
+}
+
+.plant-pot {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 76px;
+  height: 58px;
+  border-radius: 8px 8px 22px 22px;
+  background: var(--peach);
+  transform: translateX(-50%);
+  box-shadow: inset -10px 0 rgba(167, 92, 70, 0.12);
+}
+
+.plant-stem {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  width: 6px;
+  height: 72px;
+  border-radius: 99px;
+  background: var(--sage-dark);
+  transform: translateX(-50%);
+}
+
+.plant-leaf {
+  position: absolute;
+  z-index: 1;
+  width: 64px;
+  height: 82px;
+  border-radius: 90% 10% 90% 10%;
+  background: #719271;
+  box-shadow: inset 8px -8px rgba(63, 104, 67, 0.18);
+  transform-origin: bottom center;
+}
+
+.plant-leaf--left {
+  left: calc(50% - 67px);
+  bottom: 82px;
+  transform: rotate(-28deg);
+}
+
+.plant-leaf--right {
+  left: calc(50% + 4px);
+  bottom: 84px;
+  transform: rotate(58deg) scaleX(-1);
+}
+
+.plant-details {
+  padding: 18px;
+}
+
+.plant-status {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #46624a;
+  background: #e5eee1;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plant-details h3 {
+  margin: 0 0 14px;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.plant-details dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.plant-details dl div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.plant-details dt {
+  color: var(--muted);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.plant-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.875rem;
+}
+
+.plant-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 0 18px 18px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary,
+.button--submit {
+  color: #fff;
+  background: var(--sage-dark);
+}
+
+.button--secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.button--danger {
+  color: #8a4a3b;
+  border-color: #e4c0b4;
+  background: #fff7f3;
+}
+
+.plant-form {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.82);
+}
+
+.plant-form .form-message {
+  grid-column: 1 / -1;
+  margin-bottom: -4px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  border: 1px solid #bfc5b8;
+  border-radius: 9px;
+  color: var(--ink);
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.button--submit {
+  width: 100%;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(237, 170, 120, 0.72);
+  outline-offset: 2px;
+}
+
+@media (min-width: 600px) {
+  .site-header {
+    padding: 36px 32px 52px;
+  }
+
+  .page-shell {
+    width: min(1120px, calc(100% - 64px));
+  }
+
+  .plant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plant-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .button--submit {
+    width: auto;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .windowsill-section {
+    padding-bottom: 8px;
+  }
+
+  .plant-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plant-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .button--submit {
+    width: 100%;
+  }
+}
+
+@media (hover: hover) {
+  .button--primary:hover,
+  .button--submit:hover {
+    background: #405943;
+  }
+
+  .button--secondary:hover {
+    border-color: var(--sage-dark);
+  }
+
+  .button--danger:hover {
+    background: #fdebe4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
