@@ -12,11 +12,14 @@ const LIGHT_FACTORS = Object.freeze({
   low: 1.25,
 });
 
+export const SPECIES = Object.freeze(Object.keys(BASE_DAYS));
+export const LIGHT_LEVELS = Object.freeze(Object.keys(LIGHT_FACTORS));
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_PLANTS = 8;
 
 // Turns "YYYY-MM-DD" into a UTC timestamp, so daylight saving time has no effect.
-function parseDate(date) {
+export function parseDate(date) {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new RangeError("Date must use YYYY-MM-DD format");
   }
