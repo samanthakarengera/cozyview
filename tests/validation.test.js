@@ -101,3 +101,9 @@ test("non-object plant input yields an error for every required field", () => {
     lastWatered: "Enter a last watered date. ",
   });
 });
+
+
+ test("spaces around a 30 character name are not counted", () => {
+  const name = `${"a".repeat(30)} `;
+  assert.equal(validatePlant({ ...VALID_PLANT, name }, TODAY).name, undefined);
+});
