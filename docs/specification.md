@@ -67,6 +67,9 @@ The windowsill holds at most 8 plants. Adding a ninth shows a message. Editing s
 - Broken data in localStorage, including one invalid plant: the app does not crash and shows the example plants
 - A user deletes all plants: the saved empty list stays empty after reload
 - Spaces at the start and end of a name are removed before checking and saving
+- The example plants show one happy, one thirsty and one wilting plant
+- If the browser cannot save, the app shows a message and keeps working
+- A saved list with more than 8 plants counts as broken data
 - Dates are calendar days, so daylight saving time and leap years do not shift them
   - Daylight saving: Monstera, medium, watered 2027-03-25, due 2027-04-01
   - Leap year: Monstera, medium, watered 2028-02-25, due 2028-03-07
