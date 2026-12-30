@@ -125,6 +125,7 @@ function waterPlant(index) {
   const nextPlants = plants.slice();
   nextPlants[index] = { ...nextPlants[index], lastWatered: today };
   deleteConfirmationIndex = null;
+  if (editingIndex === index) lastWateredInput.value = today;
   commitPlants(nextPlants, `${nextPlants[index].name} watered.`);
 }
 

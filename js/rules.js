@@ -16,7 +16,7 @@ export const SPECIES = Object.freeze(Object.keys(BASE_DAYS));
 export const LIGHT_LEVELS = Object.freeze(Object.keys(LIGHT_FACTORS));
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const MAX_PLANTS = 8;
+export const MAX_PLANTS = 8;
 
 // Turns "YYYY-MM-DD" into a UTC timestamp, so daylight saving time has no effect.
 export function parseDate(date) {
