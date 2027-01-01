@@ -473,3 +473,12 @@ select:focus-visible {
   color: #7d3320;
   background: #f6d5c8;
 }
+
+.plant-actions p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.plant-details h3 {
+  overflow-wrap: anywhere;
+}
