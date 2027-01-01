@@ -120,6 +120,7 @@ function handleFormSubmit(event) {
   resetForm();
 }
 
+
 function waterPlant(index) {
   today = getToday();
   const nextPlants = plants.slice();
@@ -127,6 +128,7 @@ function waterPlant(index) {
   deleteConfirmationIndex = null;
   if (editingIndex === index) lastWateredInput.value = today;
   commitPlants(nextPlants, `${nextPlants[index].name} watered.`);
+  focusCardButton(index, "Water");
 }
 
 function beginEdit(index) {
@@ -149,6 +151,7 @@ function beginEdit(index) {
 function requestDelete(index) {
   deleteConfirmationIndex = index;
   renderCurrentPlants();
+  focusCardButton(index, "Cancel");
 }
 
 function deletePlant(index) {
@@ -160,11 +163,22 @@ function deletePlant(index) {
   if (editingIndex === index) resetForm();
   else if (editingIndex !== null && editingIndex > index) editingIndex -= 1;
   commitPlants(nextPlants, `${removedPlant.name} deleted.`);
+
+  if (plants.length === 0) nameInput.focus();
+  else focusCardButton(Math.min(index, plants.length - 1), "Water");
 }
 
 function cancelDelete() {
+  const index = deleteConfirmationIndex;
   deleteConfirmationIndex = null;
   renderCurrentPlants();
+  focusCardButton(index, "Delete");
+}
+
+function focusCardButton(index, label) {
+  const card = document.querySelectorAll(".plant-card")[index];
+  const buttons = Array.from(card?.querySelectorAll("button") ?? []);
+  buttons.find((button) => button.textContent === label)?.focus();
 }
 
 function cancelEdit() {
