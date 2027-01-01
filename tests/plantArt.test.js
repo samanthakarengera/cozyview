@@ -58,16 +58,42 @@ test("each supported species returns a distinct inline SVG drawing", () => {
   );
   assert.equal(new Set(silhouettes).size, SPECIES.length);
 });
+function getBendAngles(species, status) {
+  return collectElements(createPlantArt(species, status), "g")
+    .filter((group) => group.getAttribute("class") === "plant-art__bend")
+    .map((group) => {
+      const match = /rotate\((-?\d+)/.exec(group.getAttribute("transform") ?? "");
+      return match ? Math.abs(Number(match[1])) : 0;
+    });
+}
 
 test("plant posture follows happy, thirsty, and wilting status", () => {
-  const happy = createPlantArt("Monstera", "happy");
-  const thirsty = createPlantArt("Monstera", "thirsty");
-  const wilting = createPlantArt("Monstera", "wilting");
+  for (const species of ["Snake plant", "Monstera", "Pothos", "Fern"]) {
+    const happy = getBendAngles(species, "happy");
+    const thirsty = getBendAngles(species, "thirsty");
+    const wilting = getBendAngles(species, "wilting");
 
-  assert.equal(happy.children[0].getAttribute("transform"), null);
-  assert.match(happy.children[0].children[0].getAttribute("class"), /sway/);
-  assert.match(thirsty.children[0].getAttribute("transform"), /rotate\(8 /);
-  assert.doesNotMatch(thirsty.children[0].children[0].getAttribute("class"), /sway/);
-  assert.match(wilting.children[0].getAttribute("transform"), /rotate\(22 /);
-  assert.equal(wilting.getAttribute("data-status"), "wilting");
+    assert.ok(happy.length > 0, species);
+    assert.ok(happy.every((angle) => angle === 0), species);
+    assert.ok(thirsty.every((angle) => angle > 0), species);
+    assert.ok(wilting.every((angle, index) => angle > thirsty[index]), species);
+  }
+});
+
+test("a cactus shrinks instead of bending", () => {
+  const getTransform = (status) =>
+    createPlantArt("Cactus", status).children[0].getAttribute("transform");
+
+  assert.equal(getTransform("happy"), null);
+  assert.match(getTransform("thirsty"), /scale\(0\.97\)/);
+  assert.match(getTransform("wilting"), /scale\(0\.93\)/);
+});
+
+test("only happy plants sway", () => {
+  const getCanopyClass = (status) =>
+    createPlantArt("Monstera", status).children[0].children[0].getAttribute("class");
+
+  assert.match(getCanopyClass("happy"), /sway/);
+  assert.doesNotMatch(getCanopyClass("thirsty"), /sway/);
+  assert.doesNotMatch(getCanopyClass("wilting"), /sway/);
 });
