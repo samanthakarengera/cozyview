@@ -20,7 +20,7 @@ larger screens.
 
 ## Start locally with Live Server
 
-1. Open the `cozy-view` folder in Visual Studio Code.
+1. Open the `cozyview` folder in Visual Studio Code.
 2. Install the **Live Server** extension if it is not already installed.
 3. Open `index.html`.
 4. Right-click inside the editor and choose **Open with Live Server**, or use the
@@ -47,14 +47,16 @@ The test command uses `node --test` and discovers the test files in `tests/`.
 |---|---|---|
 | `index.html` | Provides the page structure, plant grid, form, labels and module entry point. | `css/style.css`, `js/main.js` |
 | `css/style.css` | Styles the responsive desktop/mobile layout, plant cards, form, buttons, status colours and reduced-motion behavior. | `index.html`, CSS custom properties and animation |
-| `js/main.js` | Coordinates startup, form submissions, editing, watering, deletion, storage updates and in-memory state. | `rules.js`, `storage.js`, `validation.js`, `ui.js`, browser DOM and `localStorage` |
+| `js/main.js` | Coordinates startup, form submissions, editing, watering, deletion, storage updates and in-memory state. | `rules.js`, `storage.js`, `storageAdapter.js`, `validation.js`, `ui.js`, browser DOM |
 | `js/rules.js` | Implements watering intervals, calendar due dates, plant status and the eight-plant limit. | JavaScript `Date`, UTC calendar calculations |
-| `js/storage.js` | Loads and validates saved plants, creates first-visit examples and saves JSON to localStorage. | `rules.js`, `validation.js`, browser `localStorage` |
+| `js/storage.js` | Loads and validates saved plants, creates first-visit examples and saves JSON through a storage adapter. | `rules.js`, `validation.js`, `js/storageAdapter.js` |
+| `js/storageAdapter.js` | Safely accesses browser localStorage and marks storage as unavailable when reads or writes fail. | Browser `localStorage`, browser storage errors |
 | `js/validation.js` | Checks names, species, light levels and last watered dates and returns field messages. | `rules.js` |
 | `js/plantArt.js` | Creates inline SVG drawings for all five species and their happy, thirsty and wilting postures. | `rules.js`, browser DOM/SVG APIs |
 | `js/ui.js` | Renders plant cards and actions, updates counts and form/status messages. | `rules.js`, `plantArt.js`, browser DOM |
 | `tests/rules.test.js` | Tests intervals, season and light factors, due dates, statuses and the plant limit. | Node.js `node:test`, `js/rules.js` |
 | `tests/storage.test.js` | Tests example data, loading, saving, trimming, broken data and blocked storage. | Node.js `node:test`, `js/storage.js`, `js/rules.js` |
+| `tests/storageAdapter.test.js` | Tests browser localStorage access and unavailable-storage tracking. | Node.js `node:test`, `js/storageAdapter.js` |
 | `tests/validation.test.js` | Tests names, species, light levels and real, past or future dates. | Node.js `node:test`, `js/validation.js` |
 | `tests/plantArt.test.js` | Tests distinct SVG species and happy, thirsty and wilting postures. | Node.js `node:test`, `js/plantArt.js`, a fake SVG DOM |
 | `package.json` | Defines the ES-module package and the `npm test` command. | npm scripts, Node.js test runner |
