@@ -12,7 +12,8 @@ Node.js's built-in test runner executes the tests; npm exposes it as `npm test`.
 - index.html: page markup and module entry point
 - css/style.css: responsive styling, states and animations
 - js/rules.js: watering intervals, due dates, status and eight-plant limit
-- js/storage.js: localStorage reads/writes, validation and example plants
+- js/storage.js: saved-plant reads/writes, validation and example plants
+- js/storageAdapter.js: browser localStorage access and unavailable-storage tracking
 - js/plantArt.js: inline SVG drawings for species and statuses
 - js/ui.js: DOM rendering and form/status messages
 - js/validation.js: plant field validation

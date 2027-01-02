@@ -1,5 +1,10 @@
 import { canAddPlant } from "./rules.js";
 import { loadPlants, savePlants } from "./storage.js";
+import {
+  createStorageAdapter,
+  getLocalStorage,
+  isStorageUnavailable,
+} from "./storageAdapter.js";
 import { validatePlant } from "./validation.js";
 import {
   renderPlants,
@@ -17,7 +22,6 @@ const lastWateredInput = form.elements.namedItem("lastWatered");
 const cancelEditButton = document.querySelector("#cancel-edit");
 
 let today = getToday();
-let storageUnavailable = false;
 const localStorage = getLocalStorage();
 let storage = localStorage === null ? null : createStorageAdapter(localStorage);
 let plants = loadPlants(storage, today);
@@ -30,7 +34,7 @@ cancelEditButton.addEventListener("click", cancelEdit);
 renderCurrentPlants();
 setFormMode(false);
 lastWateredInput.value = today;
-if (storageUnavailable) {
+if (isStorageUnavailable()) {
   setStatusMessage("Browser storage is unavailable. Changes will not persist after you leave this page.");
 }
 
@@ -40,36 +44,6 @@ function getToday() {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
-}
-
-function getLocalStorage() {
-  try {
-    return window.localStorage;
-  } catch {
-    storageUnavailable = true;
-    return null;
-  }
-}
-
-function createStorageAdapter(localStorage) {
-  return {
-    getItem(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (error) {
-        storageUnavailable = true;
-        throw error;
-      }
-    },
-    setItem(key, value) {
-      try {
-        localStorage.setItem(key, value);
-      } catch (error) {
-        storageUnavailable = true;
-        throw error;
-      }
-    },
-  };
 }
 
 function renderCurrentPlants() {
@@ -199,9 +173,9 @@ function commitPlants(nextPlants, successMessage) {
   renderCurrentPlants();
 
   const saved = savePlants(storage, plants);
-  if (!saved || storageUnavailable) {
+  if (!saved || isStorageUnavailable()) {
     setStatusMessage(
-      storageUnavailable
+      isStorageUnavailable()
         ? "Browser storage is unavailable. Changes may not persist after you leave this page."
         : "Could not save your changes. They will remain available until you leave this page.",
     );
